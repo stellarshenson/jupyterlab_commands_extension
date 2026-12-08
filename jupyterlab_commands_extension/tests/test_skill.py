@@ -76,3 +76,23 @@ def test_skill_description_names_the_file_download():
     assert "`file:download`" in description
     assert "download a lab file to the user computer" in description
     assert "through their browser" in description
+
+
+def test_skill_show_request_opens_the_file_in_a_tab():
+    text = REPOSITORY_SKILL.read_text(encoding="utf-8")
+    rule = next(
+        line for line in text.splitlines() if line.startswith("- `show`")
+    )
+    assert "show me" in rule
+    assert "`docmanager:open`" in rule
+    assert "show request is the approval" in rule
+
+
+def test_skill_served_app_opens_the_proxy_tab():
+    text = REPOSITORY_SKILL.read_text(encoding="utf-8")
+    rule = next(
+        line for line in text.splitlines() if line.startswith("- `show`")
+    )
+    assert "`workspace-page:open`" in rule
+    assert "`<lab base>/proxy/<port>/`" in rule
+    assert "served on a loopback port" in rule

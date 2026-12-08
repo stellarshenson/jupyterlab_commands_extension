@@ -2,6 +2,18 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## [1.1.28] - 2026-12-08
+
+### Added
+
+- The agent skill states that show, show me, display and open launch the target in a JupyterLab tab: a file through `docmanager:open`, a functional page or app through `workspace-page:open` at `<lab base>/proxy/<port>/`; a show request is the approval the ask-first rule requires
+- The skill description triggers on "open or show a file or a web page in a tab"
+- Two skill tests cover the show rule; they are red on the previous skill and green now
+
+### Changed
+
+- The skill's token rule and How-to lead are shorter (body 590 to 578 words), and the 2026-12-08 improve-skill certificate is appended
+
 ## [1.1.26] - 2026-11-13
 
 ### Changed

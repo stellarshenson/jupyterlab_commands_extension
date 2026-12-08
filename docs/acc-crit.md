@@ -325,6 +325,21 @@ The agent skill shipped inside the wheel and installed with the package.
   - log: 2026-10-18T00:53:10Z @kj edited test-tags "UNIT, INTEGRATION" -> "INTEGRATION"
   - log: 2026-10-18T00:53:28Z @kj closed
   - log: 2026-10-19T19:37:14Z @kj coded WHEEL
+- [x] `ACC-SKILL-49-SHOW-TAB` **Show requests open a tab** - HIGH; show, show me, display and open launch the target in a JupyterLab tab, not print its content or path; a file opens through `docmanager:open`; a show request is the approval the ask-first rule needs
+  - evidence: test_skill.py 6 passed, 1 deselected; test red on the HEAD snapshot (StopIteration), green on the working tree; full pytest 151 passed
+  - test: read SKILL.md, assert the show rule names docmanager:open and the show-approval clause
+  - test-tags: UNIT
+  - mechanism: 2026-12-08T17:04:09Z @kj the skill rule maps show requests to docmanager:open and records the request as approval
+  - log: 2026-12-08T17:04:09Z @kj added
+  - log: 2026-12-08T17:10:04Z @kj closed: verified by the show-rule unit test
+- [x] `ACC-SKILL-50-PROXY-APP` **Served app opens in the proxy tab** - HIGH; a functional page or app served on a loopback port opens through `workspace-page:open` at `<lab base>/proxy/<port>/`, with the page served on loopback
+  - evidence: test_skill.py 6 passed, 1 deselected; test red on the HEAD snapshot (StopIteration), green on the working tree; Jest 24 passed
+  - related: ACC-ALLOW-43-PAGE-OPEN
+  - test: read SKILL.md, assert the proxy rule names workspace-page:open and the /proxy/<port>/ path
+  - test-tags: UNIT
+  - mechanism: 2026-12-08T17:04:09Z @kj the skill serves the app on loopback and opens the lab proxy URL with workspace-page:open
+  - log: 2026-12-08T17:04:09Z @kj added
+  - log: 2026-12-08T17:10:04Z @kj closed: verified by the proxy-tab unit test
 
 ## Test suites `TESTS`
 

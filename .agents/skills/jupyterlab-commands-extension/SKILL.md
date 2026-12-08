@@ -1,6 +1,6 @@
 ---
 name: jupyterlab-commands-extension
-description: Run an allowed JupyterLab command in a browser tab, through the `jupyterlab-commands` CLI of jupyterlab_commands_extension. Use when a task needs the running JupyterLab to open a file, create a notebook, console, terminal or launcher, show a notification, download a lab file to the user computer through their browser (`file:download`), or run any command id the user has allowed, or keep the JupyterHub session from being culled as idle while work runs (`activity`), or "run a JupyterLab command".
+description: Run an allowed JupyterLab command in a browser tab, through the `jupyterlab-commands` CLI of jupyterlab_commands_extension. Use when a task needs the running JupyterLab to open or show a file or a web page in a tab, create a notebook, console, terminal or launcher, show a notification, download a lab file to the user computer through their browser (`file:download`), or run any command id the user has allowed, or keep the JupyterHub session from being culled as idle while work runs (`activity`), or "run a JupyterLab command".
 ---
 
 # jupyterlab-commands
@@ -11,10 +11,11 @@ Commands, flags, output, exit codes: `jupyterlab-commands --help`, `jupyterlab-c
 
 ## Rules
 
-- Never print the token. Do not put it in a command you show or log. The CLI reads it from the environment or the server record
+- Never print, show or log the token. The CLI reads it from the environment or the server record
 - Run `jupyterlab-commands list` before `execute`; it prints each allowed command id with its description. The allowlist belongs to the browser tab; a command outside it fails with exit code 4
 - Every `execute` passes `--purpose` (at most 25 words) and `--owner` (agent or project name); the CLI treats both as optional, this skill does not
 - Ask the user before an action that cannot be undone, or that opens or edits their files. `execute` runs in their lab
+- `show`, `show me`, `display` and `open` mean launch the target in a tab, not print its content or path: a file through `docmanager:open`, a functional page or app through `workspace-page:open` at `<lab base>/proxy/<port>/` with the page served on a loopback port, per the last section. A show request is the approval the rule above asks for
 - Long output: pass `--json` and read the fields you need
 - `file:download` takes `path` relative to the server root, not the shell directory; the file lands in the download folder of the computer that runs the browser tab, not on the server
 - `file:download` exits 5 on a missing file or a directory; exit 0 means the browser download started, not that it finished
@@ -23,7 +24,7 @@ Commands, flags, output, exit codes: `jupyterlab-commands --help`, `jupyterlab-c
 
 ## How-to
 
-Every example also carries `--purpose` and `--owner`, per the rule above.
+Add `--purpose` and `--owner` to every example.
 
 - New terminal: `jupyterlab-commands execute terminal:create-new`; add `--args '{"cwd": "projects"}'` to start it in a folder
 - Notification: `jupyterlab-commands execute apputils:notify --args '{"message": "Training finished", "type": "info"}'`
@@ -45,3 +46,4 @@ jupyterlab-commands execute workspace-page:open --args '{"url": "http://127.0.0.
 `"policy": {"sandbox": null}` removes the iframe sandbox, so the app keeps the lab origin: its scripts, `localStorage`, cookies and POSTs reach the lab. Without `policy`, the iframe runs under the default sandbox `allow-scripts`: scripts run, but the origin is opaque, so the page has no lab session, no storage or cookies, and its requests do not reach the lab. Use the default for a page that only displays, and `sandbox: null` only for a page served from `/proxy/<port>/` that must keep state or post data.
 
 <!-- improved 2026-10-28 | body 356→345w / 21→21L | quality 28/28 assertions, 1 blinded grader (n=1/cell, uncalibrated) | trigger 4/8 held-out | on claude-opus-5-5 | via improve-skill -->
+<!-- improved 2026-12-08 | body 590→578w / 43→43L | quality 14/14 assertions, 1 grader (n=1/cell, uncalibrated) | trigger 4/8 held-out | on claude-haiku-5-5 | via improve-skill -->
